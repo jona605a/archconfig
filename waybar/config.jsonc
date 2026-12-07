@@ -175,7 +175,8 @@
         "modules": [
             "disk",
             "cpu",
-            "memory"
+            "memory",
+            "custom/gpu"
             // ,"custom/system"
             // "hyprland/language"
         ]
@@ -189,6 +190,13 @@
     // Memory
     "memory": {
         "format": "/ M {}% "
+    },
+
+    // GPU + VRAM usage (NVIDIA dGPU; "off" while it is runtime-suspended)
+    "custom/gpu": {
+        "exec": "~/.config/waybar/gpu.sh",
+        "return-type": "json",
+        "interval": 5
     },
 
     // Harddisc space used
