@@ -196,7 +196,7 @@
     "custom/gpu": {
         "exec": "~/.config/waybar/gpu.sh",
         "return-type": "json",
-        "interval": 5
+        "interval": 3
     },
 
     // Harddisc space used
