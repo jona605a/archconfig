@@ -24,6 +24,7 @@
 
     "modules-right": [
         "custom/updates",
+        "custom/colorzones",
         "pulseaudio",
         "bluetooth",
         "battery",
@@ -85,6 +86,14 @@
             "active": "",
             "default": ""
         }
+    },
+
+    // Office focus/collab colour zones (pill colour set per class in style.css)
+    "custom/colorzones": {
+        "exec": "~/.config/waybar/colorzones.py",
+        "return-type": "json",
+        "interval": 30,
+        "on-click": "~/.config/waybar/colorzones.py popup"
     },
 
     // Pulseaudio
