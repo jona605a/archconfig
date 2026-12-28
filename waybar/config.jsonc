@@ -89,7 +89,9 @@
     },
 
     // Office focus/collab colour zones (pill colour set per class in style.css)
+    // Work laptop only: when exec-if fails, waybar hides the module.
     "custom/colorzones": {
+        "exec-if": "[ \"$(uname -n)\" = empoleon ]",
         "exec": "~/.config/waybar/colorzones.py",
         "return-type": "json",
         "interval": 30,
