@@ -15,3 +15,5 @@
 !hypr/**
 !waybar/
 !waybar/**
+!dunst/
+!dunst/**
