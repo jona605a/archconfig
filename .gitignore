@@ -17,3 +17,4 @@
 !waybar/**
 !dunst/
 !dunst/**
+__pycache__/

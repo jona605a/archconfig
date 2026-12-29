@@ -18,16 +18,19 @@ from datetime import datetime, timedelta
 # (start, zone, label): each zone starts at HH:MM local time and runs until
 # the next one. Keep the zone names in sync with the classes in style.css.
 SCHEDULE = [
-    ("08:00", "red", "Red"),
+    ("06:00", "green", "Green"),
     ("09:00", "blue", "Stand-Up"),
     ("09:15", "green", "Green"),
     ("10:00", "red", "Red"),
-    ("11:30", "yellow", "Yellow"),
     ("12:30", "blue", "Lunch"),
     ("13:00", "green", "Green"),
-    ("14:45", "blue", "Break"),
+    ("14:00", "yellow", "Yellow"),
+    ("14:50", "blue", "Team break"),
     ("15:00", "red", "Red"),
-    ("19:00", "free", "Done"),
+    ("16:00", "yellow", "Yellow"),
+    ("19:00", "green", "Green"),
+    ("20:00", "yellow", "Yellow"),
+    ("23:00", "free", "Done"),
 ]
 
 # Only used for the rofi popup; matches the pill colours in style.css.
