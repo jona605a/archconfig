@@ -27,6 +27,24 @@ return function(programs)
     hl.bind(mainMod .. " + CTRL + Q",  hl.dsp.exec_cmd("wlogout"), { description = "Start wlogout" })
     hl.bind(mainMod .. " + T",         hl.dsp.window.float({ action = "toggle" }), { description = "Toggle floating" })
 
+    -- Toggle the laptop panel between its high refresh rate and 60 Hz.
+    -- 60 Hz is for video calls: far less compositing work, so less heat and fan.
+    -- If the panel lacks the exact rate, Hyprland picks the closest mode.
+    hl.bind(mainMod .. " + SHIFT + H", function()
+        for _, m in ipairs(hl.get_monitors()) do
+            if m.name:match("^eDP") then
+                local hz = m.refresh_rate > 61 and 60 or 165
+                hl.monitor({
+                    output   = m.name,
+                    mode     = string.format("%dx%d@%d", m.width, m.height, hz),
+                    position = string.format("%dx%d", m.x, m.y),
+                    scale    = m.scale,
+                })
+                hl.notification.create({ text = m.name .. " → " .. hz .. " Hz", timeout = 2000 })
+            end
+        end
+    end, { description = "Toggle laptop screen 60/165 Hz" })
+
     -- Screenshots
     hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("grimblast copy area"), { description = "Screenshot to clipboard" })
 
