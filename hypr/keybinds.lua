@@ -54,9 +54,17 @@ return function(programs)
     hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"),    { locked = true, repeating = true })
     hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
 
-    -- Brightness control
-    hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 10%-"), { locked = true, repeating = true })
-    hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 10%+"), { locked = true, repeating = true })
+    -- Brightness control, with a dunst progress-bar popup. The stack tag makes
+    -- each press replace the previous popup instead of stacking new ones.
+    local function brightness(step)
+        return hl.dsp.exec_cmd(
+            "brightnessctl -q set " .. step ..
+            " && p=$(brightnessctl -m 2>/dev/null | cut -d, -f4 | tr -d %)" ..
+            " && notify-send -a brightness -u low -t 1500 -i display-brightness-symbolic" ..
+            " -h string:x-dunst-stack-tag:brightness -h int:value:$p \"Brightness $p%\"")
+    end
+    hl.bind("XF86MonBrightnessDown", brightness("10%-"), { locked = true, repeating = true })
+    hl.bind("XF86MonBrightnessUp",   brightness("10%+"), { locked = true, repeating = true })
 
     -- Move focus with mainMod + arrow keys
     hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
