@@ -86,10 +86,28 @@ end)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
--- card2 = AMD iGPU (eDP-1), card1 = NVIDIA dGPU (DP-9).
--- List both or external outputs are invisible; first entry renders.
--- hl.env("AQ_DRM_DEVICES", "/dev/dri/card2") -- old
-hl.env("AQ_DRM_DEVICES", "/dev/dri/card2:/dev/dri/card1")
+-- Render on the AMD GPU, which the screens are wired to. The first entry in
+-- AQ_DRM_DEVICES renders; list the rest too or their outputs are invisible.
+-- cardN numbers swap between boots, so look the cards up by driver.
+-- Without an AMD GPU this stays unset and Hyprland picks for itself.
+do
+    local amd, others = {}, {}
+    for i = 0, 9 do
+        local f = io.open("/sys/class/drm/card" .. i .. "/device/uevent")
+        if f then
+            local uevent = f:read("a")
+            f:close()
+            if uevent:find("PCI_SLOT_NAME=", 1, true) then -- skips simpledrm
+                local is_amd = uevent:find("DRIVER=amdgpu", 1, true)
+                table.insert(is_amd and amd or others, "/dev/dri/card" .. i)
+            end
+        end
+    end
+    if #amd > 0 then
+        table.move(others, 1, #others, #amd + 1, amd)
+        hl.env("AQ_DRM_DEVICES", table.concat(amd, ":"))
+    end
+end
 -- Needs libva-nvidia-driver (not installed); the override also stops
 -- libva from auto-selecting radeonsi.
 -- hl.env("LIBVA_DRIVER_NAME", "nvidia") -- old
